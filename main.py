@@ -12,7 +12,14 @@ MAX_HISTORY = 20
 st.set_page_config(page_title="Genlab Chat", page_icon="💬")
 st.title("Genlab Groq Chat")
 
-api_key = os.getenv("GROQ_API_KEY")
+def get_api_key():
+    # Local runs read .env; Streamlit Cloud reads the app's Secrets.
+    try:
+        return st.secrets["GROQ_API_KEY"]
+    except Exception:
+        return os.getenv("GROQ_API_KEY")
+
+api_key = get_api_key()
 if not api_key:
     st.error("GROQ_API_KEY not found in .env")
     st.stop()
